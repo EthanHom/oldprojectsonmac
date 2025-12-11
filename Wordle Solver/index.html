@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wordle Solver</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Wordle Solver</h1>
+      <button id="resetBtn" class="ghost">Reset</button>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <h2>Enter Guess & Feedback</h2>
+        <div class="row">
+          <label for="guessInput">Guess</label>
+          <input id="guessInput" class="mono" type="text" maxlength="5" placeholder="e.g. crane" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="row">
+          <label>Feedback</label>
+          <div class="feedback-grid" id="feedbackGrid">
+            <!-- Five cells populated by JS -->
+          </div>
+          <div class="legend">
+            <span class="cell g">G</span> = Green, <span class="cell y">Y</span> = Yellow, <span class="cell b">B</span> = Gray
+          </div>
+        </div>
+        <div class="row actions">
+          <button id="addClueBtn">Add clue</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Clues</h2>
+        <div id="cluesList" class="clues-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Suggestions</h2>
+        <div class="row">
+          <label for="wordListSelect">Word list</label>
+          <select id="wordListSelect">
+            <option value="solutions">Common solutions (2,315)</option>
+            <option value="all">All allowed guesses (~12k)</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="scoreStrategy">Scoring</label>
+          <select id="scoreStrategy">
+            <option value="entropy">Entropy (information gain)</option>
+            <option value="uniqueness">Letter uniqueness</option>
+            <option value="frequency">Letter frequency</option>
+          </select>
+        </div>
+        <div class="row actions">
+          <button id="computeBtn">Compute suggestions</button>
+        </div>
+        <ol id="suggestions" class="suggestions"></ol>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Made with ❤️</span>
+      <a href="https://www.nytimes.com/games/wordle/index.html" target="_blank" rel="noopener">Play Wordle</a>
+    </footer>
+
+    <script src="words-solutions.js"></script>
+    <script src="words-allowed.js"></script>
+    <script src="solver.js"></script>
+  </body>
+  </html>
+
+
